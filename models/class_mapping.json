@@ -1,0 +1,24 @@
+{
+  "dataset_name": "Unified Bangladeshi Unstructured Traffic Benchmark (masterv1)",
+  "total_images": 23648,
+  "train_images": 18919,
+  "val_images": 4729,
+  "total_instances": 265698,
+  "partition_strategy": "video_wise_sequence_grouping",
+  "sources": [
+    "Mendeley Bangladeshi Traffic Flow Dataset (DOI: 10.17632/h8bfgtdp2r.6)",
+    "DhakaAI Dataset (DOI: 10.7910/DVN/POREXF)",
+    "Poribohon-BD Dataset"
+  ],
+  "class_mapping": {
+    "0": {"name": "Bike", "alias": "Motorcycle", "tier": "Mid-Tier", "train": 12740, "val": 3154, "total": 15894},
+    "1": {"name": "Bus", "alias": "Bus", "tier": "Dominant", "train": 41573, "val": 10423, "total": 51996},
+    "2": {"name": "Car", "alias": "Car", "tier": "Dominant", "train": 50584, "val": 12523, "total": 63107},
+    "3": {"name": "Cng", "alias": "Auto-Rickshaw (CNG)", "tier": "Mid-Tier", "train": 22356, "val": 5467, "total": 27823},
+    "4": {"name": "Cycle", "alias": "Bicycle", "tier": "Minority", "train": 566, "val": 148, "total": 714},
+    "5": {"name": "Mini-Truck", "alias": "Mini-Truck / Van", "tier": "Minority", "train": 4647, "val": 1187, "total": 5834},
+    "6": {"name": "People", "alias": "Pedestrian", "tier": "Mid-Tier", "train": 30924, "val": 7855, "total": 38779},
+    "7": {"name": "Rickshaw", "alias": "Non-motorized Cycle Rickshaw", "tier": "Dominant", "train": 48357, "val": 11884, "total": 60241},
+    "8": {"name": "Truck", "alias": "Heavy Truck", "tier": "Minority", "train": 1009, "val": 301, "total": 1310}
+  }
+}

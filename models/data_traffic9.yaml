@@ -1,20 +1,20 @@
 # Multi-Source Unstructured Bangladeshi Traffic Dataset Configuration
-# Sources: Mendeley BD Traffic + DhakaAI + Poribohon-BD
-# 23,648 images, 265,698 annotated bounding boxes across 9 classes
+# Sources: Mendeley Bangladeshi Traffic Flow + DhakaAI + Poribohon-BD
+# 23,648 images (18,919 train / 4,729 val), 265,698 annotated bounding boxes across 9 classes
+# Note: Alphabetical class ID order matching the verified ground-truth annotations (fixed_data.yaml)
 
-path: ./dataset  # dataset root dir
-train: images/train  # train images (relative to 'path')
-val: images/val      # val images (relative to 'path')
+path: ./dataset
+train: images/train
+val: images/val
 
-# Classes
 nc: 9
 names:
-  0: Car
-  1: Truck
-  2: Bus
-  3: Motorcycle
-  4: Bicycle
-  5: Pedestrian
-  6: Auto_Rickshaw  # CNG
-  7: Rickshaw       # Non-motorized human powered
-  8: Van
+  0: Bike        # Motorcycle (15,894 instances: 12,740 train / 3,154 val)
+  1: Bus         # Bus (51,996 instances: 41,573 train / 10,423 val)
+  2: Car         # Car (63,107 instances: 50,584 train / 12,523 val)
+  3: Cng         # Auto-Rickshaw / CNG (27,823 instances: 22,356 train / 5,467 val)
+  4: Cycle       # Bicycle (714 instances: 566 train / 148 val)
+  5: Mini-Truck  # Mini-Truck / Covered Van (5,834 instances: 4,647 train / 1,187 val)
+  6: People      # Pedestrian (38,779 instances: 30,924 train / 7,855 val)
+  7: Rickshaw    # Non-motorized Cycle Rickshaw (60,241 instances: 48,357 train / 11,884 val)
+  8: Truck       # Heavy Truck (1,310 instances: 1,009 train / 301 val)
