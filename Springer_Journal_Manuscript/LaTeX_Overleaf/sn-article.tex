@@ -2,6 +2,7 @@
 % Formatted specifically for submission to:
 % Journal of Real-Time Image Processing (JRTIP), Springer Nature
 %
+\RequirePackage{fix-cm}
 \documentclass[pdflatex,sn-mathphys]{sn-jnl}
 
 %%%% Standard Packages
@@ -63,7 +64,7 @@ However, when these perception systems are migrated to the urban thoroughfares o
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/fig1_western_vs_dhaka.png}
+\includegraphics[width=0.95\textwidth]{figures/fig1_western_vs_dhaka.jpg}
 \caption{Visual comparison using real traffic photographs highlighting structural domain divergence between (a) structured lane-disciplined Western highway traffic and (b) unstructured Bangladeshi urban traffic characterized by heterogeneous vehicle classes, extreme proximity, and severe visual occlusion.}\label{fig:western_vs_dhaka}
 \end{figure*}
 
@@ -145,7 +146,7 @@ and $\mathcal{L}_{\text{cls}}$ applies Binary Cross-Entropy (BCE) independently 
 \label{eq:bce}
 \end{equation}
 
-\subsection{Strategic CBAM Integration at Layer 23 ($P_5$ Feature Map)}\label{subsec:cbam}
+\subsection{Strategic CBAM Integration at Layer 23 (\texorpdfstring{$P_5$}{P5} Feature Map)}\label{subsec:cbam}
 
 High-level semantic feature maps in congested South Asian intersections frequently suffer from spatial blurring: when a large bus or car partially occludes an adjacent rickshaw or truck, standard convolutions mix foreground vehicle edges with road clutter. To isolate salient vehicular boundaries at minimal computational cost, we insert a Convolutional Block Attention Module (CBAM)~\cite{woo2018cbam} (\texttt{models/cbam.py}) at Layer 23 of \texttt{models/yolov11m\_cbam.yaml}, intercepting the 512-channel $P_5$ tensor ($20\times 20$ resolution) immediately prior to the Layer-24 decoupled detection head.
 
@@ -185,7 +186,7 @@ As depicted in Fig.~\ref{fig:cbam_arch}, given input tensor $\mathbf{F} \in \mat
 
 As shown in Fig.~\ref{fig:proposed_pipeline}, because Layer 23 operates at $20\times 20$ spatial resolution, the $7\times 7$ spatial attention kernel incurs negligible FLOPs while adding only 32,866 trainable parameters (20.04M $\rightarrow$ 20.07M).
 
-\subsection{Multi-Scale Dilated Fusion Variant ($\text{DCFM\_v2}$)}\label{subsec:dcfm}
+\subsection{Multi-Scale Dilated Fusion Variant (\texorpdfstring{$\text{DCFM\_v2}$}{DCFM\_v2})}\label{subsec:dcfm}
 
 To contrast spatial-channel attention against explicit multi-scale receptive field expansion, we also evaluate a Dynamic Channel Fusion Module ($\text{DCFM\_v2}$, implemented in \texttt{models/dcfm.py} and \texttt{models/yolov11m\_dcfm.yaml}) placed at the identical Layer-23 position.
 
@@ -382,7 +383,7 @@ Figure~\ref{fig:conf_matrix} displays the authentic Ultralytics normalized confu
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig10_qualitative_results.png}
+\includegraphics[width=0.98\textwidth]{figures/fig10_qualitative_results.jpg}
 \caption{Qualitative validation comparison showing ground-truth annotations (left) and YOLOv11m + CBAM predictions (right) in congested Bangladeshi street scenes with overlapping rickshaws, CNGs, cars, and pedestrians.}\label{fig:qualitative}
 \end{figure*}
 
@@ -408,7 +409,7 @@ To verify practical deployability beyond offline benchmarks, we developed a cont
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/fig11_streamlit_prototype.png}
+\includegraphics[width=0.95\textwidth]{figures/fig11_streamlit_prototype.jpg}
 \caption{Streamlit real-time traffic perception prototype displaying multi-class bounding boxes, confidence scores, and hardware configuration controls on dense Dhaka traffic imagery.}\label{fig:streamlit_proto}
 \end{figure*}
 
