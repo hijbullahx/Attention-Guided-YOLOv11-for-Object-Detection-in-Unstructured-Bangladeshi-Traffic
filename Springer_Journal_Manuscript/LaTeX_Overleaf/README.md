@@ -2,7 +2,7 @@
 
 **Paper Title:** Real-Time Attention-Guided Object Detection and Dynamic Feature Fusion for Dense Unstructured Traffic in Developing Regions  
 **Target Journal:** *Journal of Real-Time Image Processing* (JRTIP), Springer Nature  
-**Authors:** Md. Taher Bin Omar Hijbullah, Md. Rony Mia, Mahedi Hasan*, Md. Rashedul Islam, Utpal Kanti Das  
+**Authors:** Md. Taher Bin Omar Hijbullah*, Md. Rony Mia  
 **Affiliation:** Department of Computer Science and Engineering, IUBAT—International University of Business Agriculture and Technology, Dhaka, Bangladesh  
 
 ---
@@ -40,17 +40,7 @@ LaTeX_Overleaf/
 ├── sn-vancouver.bst            # Springer Nature Vancouver reference style
 ├── sn-aps.bst                  # Springer Nature APS reference style
 │
-├── figures/                    # High-resolution publication figures
-│   ├── fig1_western_vs_dhaka.png       (Domain gap: Western highway vs Dhaka congestion)
-│   ├── fig2_cbam_architecture.png      (CBAM Channel + Spatial Attention modules)
-│   ├── fig3_proposed_pipeline.png      (YOLOv11m + CBAM Layer 23 complete architecture)
-│   ├── fig4_dcfm_architecture.png      (Dynamic Channel Fusion Module)
-│   ├── fig5_dataset_distribution.png   (Long-tailed distribution across 9 traffic classes)
-│   ├── fig6_pr_curves.png              (Precision-Recall curves: baseline vs. proposed)
-│   ├── fig7_confusion_matrix.png       (Normalized confusion matrix & error isolation)
-│   ├── fig8_qualitative_results.png    (Ground truth vs. YOLOv11m+CBAM qualitative detections)
-│   └── fig9_streamlit_prototype.png    (Real-time edge surveillance Streamlit prototype)
-│
+├── figures/                    # 15 non-AI, publication-grade figures (fig1–fig15)
 └── README.md                   # This documentation guide
 ```
 
@@ -60,13 +50,13 @@ LaTeX_Overleaf/
 
 The manuscript is pre-configured with:
 ```latex
-\documentclass[pdflatex,sn-mathphys]{sn-jnl}
+\documentclass[pdflatex,sn-vancouver,Numbered]{sn-jnl}
 ```
 If you wish to switch between layout variants, adjust the documentclass options:
-* **Single Column (Default Springer Submission):** `\documentclass[pdflatex,sn-mathphys]{sn-jnl}`
-* **Double Column (Typeset Article Layout):** `\documentclass[default,iicol,sn-mathphys]{sn-jnl}`
-* **Double Line Spacing (Referee Review Mode):** `\documentclass[referee,sn-mathphys]{sn-jnl}`
-* **With Line Numbers:** `\documentclass[lineno,sn-mathphys]{sn-jnl}`
+* **Single Column (Default Springer Vancouver Numbered):** `\documentclass[pdflatex,sn-vancouver,Numbered]{sn-jnl}`
+* **Double Column (Typeset Article Layout):** `\documentclass[default,iicol,sn-vancouver,Numbered]{sn-jnl}`
+* **Double Line Spacing (Referee Review Mode):** `\documentclass[referee,sn-vancouver,Numbered]{sn-jnl}`
+* **With Line Numbers:** `\documentclass[lineno,sn-vancouver,Numbered]{sn-jnl}`
 
 ---
 
