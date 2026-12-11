@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Gemini">
   <diagram id="cbam-architecture-springer" name="CBAM Architecture">
-    <mxGraphModel dx="1416" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="480" math="0" shadow="0">
+    <mxGraphModel dx="1499" dy="822" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="480" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -8,7 +8,7 @@
           <mxGeometry height="80" width="130" x="20" y="130" as="geometry" />
         </mxCell>
         <mxCell id="ch_attn_group" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=none;strokeColor=#4A607A;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;fontStyle=1;align=center;verticalAlign=top;spacingTop=6;strokeOpacity=80;" value="1. Channel Attention Sub-Module" vertex="1">
-          <mxGeometry height="430" width="510" x="174" y="20" as="geometry" />
+          <mxGeometry height="400" width="510" x="174" y="20" as="geometry" />
         </mxCell>
         <mxCell id="ch_avg_pool" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;align=center;verticalAlign=middle;" value="Global AvgPool&#xa;(C × 1 × 1)" vertex="1">
           <mxGeometry height="50" width="110" x="210" y="75" as="geometry" />
@@ -26,13 +26,13 @@
           <mxGeometry height="50" width="130" x="530" y="210" as="geometry" />
         </mxCell>
         <mxCell id="ch_mul" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.8;fontFamily=Arial,Helvetica,sans-serif;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" value="⊗" vertex="1">
-          <mxGeometry height="36" width="36" x="577" y="340" as="geometry" />
+          <mxGeometry height="36" width="36" x="577" y="350" as="geometry" />
         </mxCell>
         <mxCell id="f_prime" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" value="Channel-Refined&#xa;Feature F&#39; = Mc(F) ⊗ F&#xa;(C × H × W)" vertex="1">
           <mxGeometry height="80" width="135" x="710" y="130" as="geometry" />
         </mxCell>
         <mxCell id="sp_attn_group" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=none;strokeColor=#4A607A;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;fontStyle=1;align=center;verticalAlign=top;spacingTop=6;strokeOpacity=80;" value="2. Spatial Attention Sub-Module" vertex="1">
-          <mxGeometry height="430" width="365" x="865" y="20" as="geometry" />
+          <mxGeometry height="400" width="365" x="865" y="20" as="geometry" />
         </mxCell>
         <mxCell id="sp_avg_pool" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;align=center;verticalAlign=middle;" value="Channel AvgPool&#xa;(1 × H × W)" vertex="1">
           <mxGeometry height="50" width="115" x="890" y="75" as="geometry" />
@@ -74,7 +74,7 @@
         <mxCell id="e_skip_ch" edge="1" parent="1" source="input_f" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;" target="ch_mul">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="85" y="358" />
+              <mxPoint x="85" y="370" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -103,12 +103,14 @@
         <mxCell id="e7" edge="1" parent="1" source="ch_sigmoid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;" target="ch_mul">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e8" edge="1" parent="1" source="ch_mul" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;" target="f_prime">
+        <mxCell id="e8" edge="1" parent="1" source="ch_mul" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;exitX=1.007;exitY=0.552;exitDx=0;exitDy=0;exitPerimeter=0;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="698" y="358" />
-              <mxPoint x="698" y="170" />
+              <mxPoint x="698.01" y="369.9" />
+              <mxPoint x="698.01" y="185.01" />
             </Array>
+            <mxPoint x="620" y="370" as="sourcePoint" />
+            <mxPoint x="710" y="184.9999999999999" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="e9" edge="1" parent="1" source="f_prime" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;" target="sp_avg_pool">
@@ -130,8 +132,7 @@
         <mxCell id="e_skip_sp" edge="1" parent="1" source="f_prime" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;" target="sp_mul">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="777" y="410" />
-              <mxPoint x="1095" y="410" />
+              <mxPoint x="777.56" y="370" />
             </Array>
           </mxGeometry>
         </mxCell>
