@@ -1,0 +1,114 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="yolov11m-layer23-cbam" name="YOLOv11m Layer-23 CBAM Pipeline">
+    <mxGraphModel dx="1499" dy="822" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="zone_backbone" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=none;strokeColor=#7A8793;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=13;fontStyle=1;align=center;verticalAlign=top;spacingTop=9;" value="YOLOv11m Backbone (Layers 0–10)" vertex="1">
+          <mxGeometry height="490" width="340" x="180" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_neck" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=none;strokeColor=#7A8793;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=13;fontStyle=1;align=center;verticalAlign=top;spacingTop=9;" value="PANet Bi-Directional Neck (Layers 11–22)" vertex="1">
+          <mxGeometry height="490" width="405" x="555" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_head" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=none;strokeColor=#7A8793;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=13;fontStyle=1;align=center;verticalAlign=top;spacingTop=9;" value="Proposed Attention Modification &amp; Detection Head (Layers 23–24)" vertex="1">
+          <mxGeometry height="490" width="345" x="995" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="input_frame" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Input Frame&#xa;(640 × 640 × 3)" vertex="1">
+          <mxGeometry height="75" width="130" x="20" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="traffic_output" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=5;" value="Traffic Detection Output (9 Classes)&#xa;Car, Rickshaw, Bus, People, CNG,&#xa;Bike, Mini-Truck, Truck, Cycle" vertex="1">
+          <mxGeometry height="115" width="120" x="1370" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="bb_l04" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;align=center;verticalAlign=middle;spacing=6;" value="L0–L4: Stem &amp; C3k2&#xa;P3/8 Feature (80 × 80, 256 ch)" vertex="1">
+          <mxGeometry height="85" width="280" x="210" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="bb_l56" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;align=center;verticalAlign=middle;spacing=6;" value="L5–L6: Conv &amp; C3k2&#xa;P4/16 Feature (40 × 40, 256 ch)" vertex="1">
+          <mxGeometry height="85" width="280" x="210" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="bb_l710" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;align=center;verticalAlign=middle;spacing=6;" value="L7–L10: Conv + C3k2 + SPPF + C2PSA&#xa;P5/32 Feature (20 × 20, 512 ch)" vertex="1">
+          <mxGeometry height="95" width="280" x="210" y="357.5" as="geometry" />
+        </mxCell>
+        <mxCell id="neck_l1116" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;align=center;verticalAlign=middle;spacing=6;" value="L11–L16: Top-Down P3&#xa;Upsample + Concat(L6, L4) + C3k2&#xa;(80 × 80, 256 ch)" vertex="1">
+          <mxGeometry height="90" width="345" x="585" y="87.5" as="geometry" />
+        </mxCell>
+        <mxCell id="neck_l1719" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;align=center;verticalAlign=middle;spacing=6;" value="L17–L19: Bi-Dir P4&#xa;Downsample Conv + Concat(L13) + C3k2&#xa;(40 × 40, 512 ch)" vertex="1">
+          <mxGeometry height="90" width="345" x="585" y="222.5" as="geometry" />
+        </mxCell>
+        <mxCell id="neck_l2022" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;align=center;verticalAlign=middle;spacing=6;" value="L20–L22: Deep P5 Neck&#xa;Downsample Conv + Concat(L10) + C3k2&#xa;(20 × 20, 512 ch)" vertex="1">
+          <mxGeometry height="90" width="345" x="585" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="layer23_cbam" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;strokeWidth=2.5;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=6;" value="★ Layer 23: CBAM Module&#xa;Sequential Channel + Spatial Attention&#xa;(512 ch P5 | +32,866 params / +0.16%)" vertex="1">
+          <mxGeometry height="95" width="265" x="1035" y="357.5" as="geometry" />
+        </mxCell>
+        <mxCell id="layer24_detect" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=1.8;fontFamily=Arial,Helvetica,sans-serif;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;spacing=6;" value="Layer 24: Decoupled Anchor-Free Detect Head&#xa;Multi-Scale Inputs: [L16 (P3), L19 (P4), L23 (P5_CBAM)]&#xa;Loss: CIoU + DFL + BCE" vertex="1">
+          <mxGeometry height="110" width="265" x="1035" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="e_input_bb" edge="1" parent="1" source="input_frame" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#404040;strokeWidth=1.5;endArrow=block;endFill=1;" target="bb_l04">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="282" />
+              <mxPoint x="170" y="132" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_bb_04_56" edge="1" parent="1" source="bb_l04" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#404040;strokeWidth=1.5;endArrow=block;endFill=1;" target="bb_l56">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bb_56_710" edge="1" parent="1" source="bb_l56" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#404040;strokeWidth=1.5;endArrow=block;endFill=1;" target="bb_l710">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_skip_p3" edge="1" parent="1" source="bb_l04" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#404040;strokeWidth=1.5;endArrow=block;endFill=1;" target="neck_l1116">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_skip_p4" edge="1" parent="1" source="bb_l56" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#404040;strokeWidth=1.5;endArrow=block;endFill=1;" target="neck_l1719">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_skip_p5" edge="1" parent="1" source="bb_l710" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#404040;strokeWidth=1.5;endArrow=block;endFill=1;" target="neck_l2022">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_neck_1116_1719" edge="1" parent="1" source="neck_l1116" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#404040;strokeWidth=1.5;endArrow=block;endFill=1;" target="neck_l1719">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_neck_1719_2022" edge="1" parent="1" source="neck_l1719" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#404040;strokeWidth=1.5;endArrow=block;endFill=1;" target="neck_l2022">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p3_detect" edge="1" parent="1" source="neck_l1116" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#404040;strokeWidth=1.5;endArrow=block;endFill=1;entryX=0.003;entryY=0.304;entryDx=0;entryDy=0;entryPerimeter=0;" target="layer24_detect">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="132.5" />
+              <mxPoint x="1020" y="148.4" />
+            </Array>
+            <mxPoint x="980" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p4_detect" edge="1" parent="1" source="neck_l1719" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#404040;strokeWidth=1.5;endArrow=block;endFill=1;" target="layer24_detect">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="970" y="270" />
+              <mxPoint x="970" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p5_cbam" edge="1" parent="1" source="neck_l2022" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#404040;strokeWidth=1.5;endArrow=block;endFill=1;" target="layer23_cbam">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cbam_detect" edge="1" parent="1" source="layer23_cbam" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#404040;strokeWidth=1.5;endArrow=block;endFill=1;" target="layer24_detect">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1167" y="330" />
+              <mxPoint x="1167" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_detect_output" edge="1" parent="1" source="layer24_detect" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#404040;strokeWidth=1.5;endArrow=block;endFill=1;" target="traffic_output">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="170" />
+              <mxPoint x="1350" y="282" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -433,19 +433,13 @@ A critical scientific question is why adding CBAM at Layer 23 raises overall mAP
 %%=============================================================%%
 \section{Real-Time Edge Prototype and Live Web Deployment}\label{sec:deployment}
 
-To verify practical deployability beyond offline benchmarks, we developed and hosted an interactive Streamlit surveillance web application (\texttt{app.py}), publicly accessible at \url{https://hijbullahml.streamlit.app/Bangladesh_Traffic} and linked through the author's research portal at \url{https://hijbullah.me/}. The platform supports live camera streams, uploaded traffic imagery and video footage, real-time configurable confidence ($0.25$ default) and NMS IoU ($0.45$ default) thresholds, and automated per-class vehicular census reporting (Fig.~\ref{fig:streamlit_proto}).
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig15_streamlit_prototype.jpg}
-\caption{Streamlit real-time traffic perception interface displaying model configuration summary cards and side-by-side congested Dhaka traffic analysis.}\label{fig:streamlit_proto}
-\end{figure*}
+To verify practical deployability beyond offline benchmarks, we developed and hosted an interactive Streamlit surveillance web application (\texttt{app.py}), publicly accessible at \url{https://hijbullahml.streamlit.app/Bangladesh_Traffic} and linked through the author's research portal at \url{https://hijbullah.me/}. The platform supports live camera streams, uploaded traffic imagery and video footage, real-time configurable confidence ($0.25$ default) and NMS IoU ($0.45$ default) thresholds, and automated per-class vehicular census reporting.
 
 Figure~\ref{fig:streamlit_live} demonstrates a live inference pass executed directly on the deployed cloud application using an unseen Bangladeshi highway scene (\texttt{Conf = 0.25}, \texttt{IoU = 0.45}). The system accurately localizes 15 distinct road participants spanning 6 traffic categories (\texttt{7 Bus}, \texttt{3 Car}, \texttt{2 Rickshaw}, \texttt{1 Cng}, \texttt{1 Bike}, and \texttt{1 People}) with peak confidence reaching 85.28\%, outputting structured JSON telemetry for downstream traffic density estimation.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.94\textwidth]{figures/fig16_streamlit_live_demo.jpg}
+\includegraphics[width=0.94\textwidth]{figures/fig15_streamlit_live_demo.jpg}
 \caption{Live Streamlit Cloud deployment verification (\url{https://hijbullahml.streamlit.app/Bangladesh_Traffic}) on an unseen Bangladeshi corridor image: (a) input vs. attention-enhanced detections at $\text{Conf}=0.25$, $\text{IoU}=0.45$, and (b) automated vehicular telemetry reporting 15 detections across 6 unique classes with 85.28\% peak confidence.}\label{fig:streamlit_live}
 \end{figure*}
 
