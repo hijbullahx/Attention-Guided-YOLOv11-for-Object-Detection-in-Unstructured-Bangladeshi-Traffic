@@ -342,7 +342,13 @@ Class Tier & Vehicle Category & Baseline AP@50 & $\text{DCFM\_v2}$ AP@50 & CBAM 
 }
 \end{table*}
 
-Table~\ref{tab:per_class} and Fig.~\ref{fig:pr_curve} reveal a clear structural dichotomy: dominant classes ($>$50k instances) already approach saturation above 90\% AP@0.50 (\texttt{Car} 93.4\%, \texttt{Cng} 91.1\%, \texttt{Rickshaw} 90.8\%), whereas all three minority classes experience the largest gains under CBAM, improving in both AP@0.50 and strict AP@0.50:0.95 (\texttt{Truck}: $+1.50\%$ AP@50, $+1.30\%$ AP@50:95; \texttt{Mini-Truck}: $+1.10\%$ AP@50, $+1.00\%$ AP@50:95; \texttt{Cycle}: $+1.10\%$ AP@50, $+1.30\%$ AP@50:95).
+Table~\ref{tab:per_class}, Fig.~\ref{fig:pr_curve}, and Fig.~\ref{fig:conf_curves} reveal a clear structural dichotomy: dominant classes ($>$50k instances) already approach saturation above 90\% AP@0.50 (\texttt{Car} 93.4\%, \texttt{Cng} 91.1\%, \texttt{Rickshaw} 90.8\%), whereas all three minority classes experience the largest gains under CBAM, improving in both AP@0.50 and strict AP@0.50:0.95 (\texttt{Truck}: $+1.50\%$ AP@50, $+1.30\%$ AP@50:95; \texttt{Mini-Truck}: $+1.10\%$ AP@50, $+1.00\%$ AP@50:95; \texttt{Cycle}: $+1.10\%$ AP@50, $+1.30\%$ AP@50:95). Furthermore, the F1--confidence calibration curve in Fig.~\ref{fig:conf_curves}(a) peaks at $\text{F1} = 0.70$ around confidence $0.323$ (with precision--recall balance stable across $0.25$--$0.35$), directly guiding our deployment confidence threshold of $0.25$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig9_confidence_curves.png}
+\caption{Authentic Ultralytics confidence calibration curves across all 9 classes: (a) F1--confidence curve peaking at $\text{F1} = 0.70$ at confidence $0.323$, (b) precision--confidence curve, and (c) recall--confidence curve.}\label{fig:conf_curves}
+\end{figure*}
 
 To situate these findings within regional literature without misrepresenting cross-benchmark parity, Table~\ref{tab:lit_comp} compares our results against published Bangladeshi traffic studies, explicitly noting dataset scope and class granularity differences.
 
@@ -373,7 +379,7 @@ Hossain et al.~\cite{hossain2025evaluating} (2025) & YOLOv11x & Custom BD Urban 
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.84\textwidth]{figures/fig9_confusion_matrix.png}
+\includegraphics[width=0.84\textwidth]{figures/fig10_confusion_matrix.png}
 \caption{Authentic Ultralytics normalized confusion matrix (\texttt{baseline\_run3}) across all nine traffic classes plus background, highlighting Truck-to-Bus confusion (0.19) and Cycle-to-Background / Cycle-to-People misses (0.55 / 0.20).}\label{fig:conf_matrix}
 \end{figure*}
 
@@ -385,11 +391,31 @@ Figure~\ref{fig:conf_matrix} displays the authentic Ultralytics normalized confu
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig10_qualitative_results.jpg}
+\includegraphics[width=0.98\textwidth]{figures/fig11_qualitative_results.jpg}
 \caption{Qualitative validation comparison showing ground-truth annotations (left) and YOLOv11m + CBAM predictions (right) in congested Bangladeshi street scenes with overlapping rickshaws, CNGs, cars, and pedestrians.}\label{fig:qualitative}
 \end{figure*}
 
-Qualitatively, Fig.~\ref{fig:qualitative} confirms that the proposed YOLOv11m + CBAM detector accurately separates tightly clustered rickshaws, CNGs, cars, buses, and pedestrians under heavy occlusion.
+Qualitatively, Fig.~\ref{fig:qualitative} confirms that the proposed YOLOv11m + CBAM detector accurately separates tightly clustered rickshaws, CNGs, cars, buses, and pedestrians under heavy occlusion. To examine generalization across broader lighting and camera geometries, Fig.~\ref{fig:val_batch_grid} contrasts ground-truth labels against model predictions across 16 validation scenes (encompassing nighttime roads, elevated flyovers, and dense intersections), while Fig.~\ref{fig:indigenous_det} showcases close-up detections on indigenous South Asian vehicles including human-pedaled rickshaws (0.82--0.93 confidence), green CNG auto-rickshaws (0.79--0.86), regional transit buses, and bicycles.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig12_val_batch_grid.jpg}
+\caption{Multi-scene qualitative validation across 16 diverse frames from Validation Batch 1: (a) ground-truth bounding boxes and (b) predicted detections spanning low-light night traffic, elevated intersections, and congested corridors.}\label{fig:val_batch_grid}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig13_indigenous_vehicle_detections.jpg}
+\caption{Close-up class-specific detection showcase on regional road users: (a) overlapping non-motorized Rickshaws (0.82--0.93), (b) closely packed CNG auto-rickshaws (0.79--0.86), (c) regional inter-district Bus (0.56), and (d) minority Cycle detection (0.30).}\label{fig:indigenous_det}
+\end{figure*}
+
+Conversely, Fig.~\ref{fig:failure_cases} illustrates two instructive qualitative failure modes: (a) in extreme standstill congestion, dense background clutter and roadside signboards occasionally trigger false positives (e.g., signboard misclassified as \texttt{Bus} at $0.13$ confidence) while occluded microbuses/vans suffer \texttt{Truck} cross-confusion; and (b) under an unseen overhead oblique parking-lot viewpoint, standard passenger sedans remain well-localized ($0.69$--$0.88$) whereas unfamiliar industrial crane vehicles and oblique angles trigger \texttt{Bus}/\texttt{Mini-Truck} label drift, reinforcing the need for cross-viewpoint and balanced data augmentation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig14_failure_cases.jpg}
+\caption{Qualitative failure analysis: (a) ultra-dense Dhaka congestion exhibiting microbus-to-truck confusion and a low-confidence signboard false positive, and (b) out-of-domain overhead viewpoint shift where sedans are localized accurately while unfamiliar crane machinery triggers class confusion.}\label{fig:failure_cases}
+\end{figure*}
 
 \subsection{Why CBAM Yields Bounded Aggregate Gains (+0.60\%) and Its Practical Value}\label{subsec:cbam_why}
 
@@ -405,14 +431,22 @@ A critical scientific question is why adding CBAM at Layer 23 raises overall mAP
 %%=============================================================%%
 %% Section 7: Edge Deployment
 %%=============================================================%%
-\section{Real-Time Edge Prototype Validation}\label{sec:deployment}
+\section{Real-Time Edge Prototype and Live Web Deployment}\label{sec:deployment}
 
-To verify practical deployability beyond offline benchmarks, we developed a containerized Streamlit surveillance prototype (\texttt{app.py}) supporting live camera feeds, video uploads, configurable confidence/IoU thresholds, and real-time per-class vehicle counting (Fig.~\ref{fig:streamlit_proto}).
+To verify practical deployability beyond offline benchmarks, we developed and hosted an interactive Streamlit surveillance web application (\texttt{app.py}), publicly accessible at \url{https://hijbullahml.streamlit.app/Bangladesh_Traffic} and linked through the author's research portal at \url{https://hijbullah.me/}. The platform supports live camera streams, uploaded traffic imagery and video footage, real-time configurable confidence ($0.25$ default) and NMS IoU ($0.45$ default) thresholds, and automated per-class vehicular census reporting (Fig.~\ref{fig:streamlit_proto}).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/fig11_streamlit_prototype.jpg}
-\caption{Streamlit real-time traffic perception prototype displaying multi-class bounding boxes, confidence scores, and hardware configuration controls on dense Dhaka traffic imagery.}\label{fig:streamlit_proto}
+\includegraphics[width=0.95\textwidth]{figures/fig15_streamlit_prototype.jpg}
+\caption{Streamlit real-time traffic perception interface displaying model configuration summary cards and side-by-side congested Dhaka traffic analysis.}\label{fig:streamlit_proto}
+\end{figure*}
+
+Figure~\ref{fig:streamlit_live} demonstrates a live inference pass executed directly on the deployed cloud application using an unseen Bangladeshi highway scene (\texttt{Conf = 0.25}, \texttt{IoU = 0.45}). The system accurately localizes 15 distinct road participants spanning 6 traffic categories (\texttt{7 Bus}, \texttt{3 Car}, \texttt{2 Rickshaw}, \texttt{1 Cng}, \texttt{1 Bike}, and \texttt{1 People}) with peak confidence reaching 85.28\%, outputting structured JSON telemetry for downstream traffic density estimation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig16_streamlit_live_demo.jpg}
+\caption{Live Streamlit Cloud deployment verification (\url{https://hijbullahml.streamlit.app/Bangladesh_Traffic}) on an unseen Bangladeshi corridor image: (a) input vs. attention-enhanced detections at $\text{Conf}=0.25$, $\text{IoU}=0.45$, and (b) automated vehicular telemetry reporting 15 detections across 6 unique classes with 85.28\% peak confidence.}\label{fig:streamlit_live}
 \end{figure*}
 
 During continuous inference on $640\times 640$ resized streams on Tesla T4 hardware, the pure model forward pass executes in 4.7~ms (212.7 FPS), and end-to-end preprocessing, inference, and NMS postprocessing completes in 5.3~ms (188.7 FPS), leaving substantial latency headroom for multi-stream city camera analytics and onboard ADAS warning pipelines.
@@ -449,8 +483,8 @@ This research received no specific grant from any funding agency in the public, 
 \bmhead{Data Availability}
 The unified benchmark derives from public repositories: Mendeley Bangladeshi Traffic Flow Dataset~\cite{islam2025bangladeshi}, DhakaAI~\cite{shihavuddin2020dhakaai}, and Poribohon-BD~\cite{sujoy2024monocular}. Verified class mappings (\texttt{models/data\_traffic9.yaml}, \texttt{models/class\_mapping.json}) and video-wise partitioning documentation (\texttt{splits/README.md}) are openly released in the project repository.
 
-\bmhead{Code Availability}
-Model definitions (\texttt{cbam.py}, \texttt{dcfm.py}, YAML configs), training notebooks, and the Streamlit prototype are openly available at: \url{https://github.com/hijbullahx/Attention-Guided-YOLOv11-for-Object-Detection-in-Unstructured-Bangladeshi-Traffic}.
+\bmhead{Code and Live Demo Availability}
+Model definitions (\texttt{cbam.py}, \texttt{dcfm.py}, YAML configs), training notebooks, and the Streamlit prototype are openly available at: \url{https://github.com/hijbullahx/Attention-Guided-YOLOv11-for-Object-Detection-in-Unstructured-Bangladeshi-Traffic}. The live interactive web deployment can be tested at \url{https://hijbullahml.streamlit.app/Bangladesh_Traffic}, with project documentation and research demos indexed on the author's portal at \url{https://hijbullah.me/}.
 
 \bmhead{Conflict of Interest}
 The authors declare that they have no competing interests.
