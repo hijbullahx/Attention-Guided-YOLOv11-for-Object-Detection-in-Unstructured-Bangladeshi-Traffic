@@ -186,7 +186,7 @@ If you find this research work or codebase helpful in your research, please cite
 ```bibtex
 @article{hijbullah2026realtime,
   title={Real-Time Attention-Guided Object Detection and Dynamic Feature Fusion for Dense Unstructured Traffic in Developing Regions},
-  author={Hijbullah, Md. Taher Bin Omar and Mia, Md. Rony and Hasan, Mahedi and Islam, Md. Rashedul and Das, Utpal Kanti},
+  author={Hijbullah, Md. Taher Bin Omar and Mia, Md. Rony},
   journal={Journal of Real-Time Image Processing},
   publisher={Springer Nature},
   year={2026}
@@ -197,11 +197,8 @@ If you find this research work or codebase helpful in your research, please cite
 
 ## 👥 Authors & Acknowledgments
 
-* **Md. Taher Bin Omar Hijbullah** - Department of Computer Science and Engineering, IUBAT
+* **Md. Taher Bin Omar Hijbullah** (*Corresponding Author*) - Department of Computer Science and Engineering, IUBAT (`hijbullah119445@gmail.com`)
 * **Md. Rony Mia** - Department of Computer Science and Engineering, IUBAT
-* **Mahedi Hasan** (*Corresponding Author*) - Department of Computer Science and Engineering, IUBAT (`mahedi.hasan@iubat.edu`)
-* **Md. Rashedul Islam** - Department of Computer Science and Engineering, IUBAT
-* **Utpal Kanti Das** - Department of Computer Science and Engineering, IUBAT
 
 *We gratefully acknowledge the Department of Computer Science and Engineering at IUBAT—International University of Business Agriculture and Technology for providing the computational infrastructure and academic support.*
 
