@@ -1,0 +1,62 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="research-methodology" name="Research Methodology">
+    <mxGraphModel dx="1563" dy="1440" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=28;fontColor=#102B4E;" value="&lt;b&gt;Comprehensive End-to-End Research Methodology Framework&lt;/b&gt;" vertex="1">
+          <mxGeometry height="55" width="1200" x="360" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#E8F3F8;strokeColor=#1F5A7A;strokeWidth=3;fontFamily=Arial;fontSize=18;fontColor=#1A1A1A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;spacing=8;" value="Phase 1: Multi-Source&lt;br&gt;Data Aggregation&lt;br&gt;&lt;br&gt;• Mendeley BD Flow&lt;br&gt;• DhakaAI &amp;amp; Poribohon-BD&lt;br&gt;• 23,648 Images | 9 Classes" vertex="1">
+          <mxGeometry height="276" width="350" x="40" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF6EE;strokeColor=#19864B;strokeWidth=3;fontFamily=Arial;fontSize=18;fontColor=#1A1A1A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;spacing=8;" value="Phase 2: QA Sanitization&lt;br&gt;&amp;amp; Format Harmonization&lt;br&gt;&lt;br&gt;• XML/JSON → YOLO [0,1]&lt;br&gt;• Bounds &amp;amp; Corrupt Check&lt;br&gt;• 265,698 Validated Boxes" vertex="1">
+          <mxGeometry height="276" width="350" x="438" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF9E8;strokeColor=#B68D00;strokeWidth=3;fontFamily=Arial;fontSize=18;fontColor=#1A1A1A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;spacing=8;" value="Phase 3: Video-Wise&lt;br&gt;Sequence Partitioning&lt;br&gt;&lt;br&gt;• Regex Sequence Grouping&lt;br&gt;• Zero Temporal Leakage&lt;br&gt;• 80% Train / 20% Val" vertex="1">
+          <mxGeometry height="276" width="350" x="836" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FCEDEC;strokeColor=#A52D24;strokeWidth=3;fontFamily=Arial;fontSize=18;fontColor=#1A1A1A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;spacing=8;" value="Phase 4: Architectural&lt;br&gt;Enhancements&lt;br&gt;&lt;br&gt;• YOLOv11m Baseline&lt;br&gt;• +Layer-23 CBAM (P5)&lt;br&gt;• +Layer-23 DCFM_v2" vertex="1">
+          <mxGeometry height="276" width="350" x="1234" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4ECF7;strokeColor=#71378A;strokeWidth=3;fontFamily=Arial;fontSize=18;fontColor=#1A1A1A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;spacing=8;" value="Phase 5: Training &amp;amp;&lt;br&gt;Ablation Protocol&lt;br&gt;&lt;br&gt;• 50 Epochs, SGD, AMP&lt;br&gt;• Dual T4 / Colab T4&lt;br&gt;• Best Checkpoint Val" vertex="1">
+          <mxGeometry height="276" width="300" x="1632" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="p6a" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF4FA;strokeColor=#216A98;strokeWidth=3;fontFamily=Arial;fontSize=18;fontColor=#1A1A1A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;spacing=8;" value="Phase 6a: Quantitative &amp;amp; Failure Analysis&lt;br&gt;&lt;br&gt;• mAP@0.50, mAP@0.50:0.95, Recall, Latency&lt;br&gt;• Long-Tail Tier Analysis &amp;amp; Confusion Matrix&lt;br&gt;• Architectural Limits vs. Sample Scarcity" vertex="1">
+          <mxGeometry height="246" width="475" x="490" y="478" as="geometry" />
+        </mxCell>
+        <mxCell id="p6b" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF8F2;strokeColor=#12836D;strokeWidth=3;fontFamily=Arial;fontSize=18;fontColor=#1A1A1A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;spacing=8;" value="Phase 6b: Real-Time Edge Validation&lt;br&gt;&lt;br&gt;• Containerized Streamlit Prototype&lt;br&gt;• Live Video &amp;amp; RTSP Stream Pipeline&lt;br&gt;• 4.7 ms Inference (~212.7 FPS Pure / 188.7 E2E)" vertex="1">
+          <mxGeometry height="246" width="475" x="1036" y="478" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="p1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#263B50;strokeWidth=3;endArrow=block;endFill=1;" target="p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="p2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#263B50;strokeWidth=3;endArrow=block;endFill=1;" target="p3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" edge="1" parent="1" source="p3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#263B50;strokeWidth=3;endArrow=block;endFill=1;" target="p4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e45" edge="1" parent="1" source="p4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#263B50;strokeWidth=3;endArrow=block;endFill=1;" target="p5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5a" edge="1" parent="1" source="p5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#263B50;strokeWidth=3;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p6a">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1782" y="440" />
+              <mxPoint x="727" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5b" edge="1" parent="1" source="p5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#263B50;strokeWidth=3;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p6b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1782" y="440" />
+              <mxPoint x="1274" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
